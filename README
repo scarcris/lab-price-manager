@@ -1,0 +1,44 @@
+# Laboratory Price Management System
+
+A PHP-based web application for managing laboratory test prices across different hospital groups.
+
+## 📋 Description
+
+This system allows laboratory administrators to:
+- **Import prices from CSV files** - Bulk upload test prices with automatic create/update logic
+- **Create prices manually** - Add individual test prices through a web form
+- **Edit existing prices** - Update costs via an intuitive modal interface
+- **View all registered prices** - Display data in a clean, sortable table with test names and hospital groups
+
+## 🛠️ Technologies Used
+
+- **Backend**: PHP 8.2+, PDO for database operations
+- **Database**: MySQL with normalized schema (3 tables)
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
+- **Server**: PHP Built-in Development Server or Apache/Nginx
+
+## 🗄️ Database Schema
+
+### Tables:
+1. `labTests` - Stores laboratory test information
+   - `labTestsId` (PK, INT)
+   - `labTestsName` (VARCHAR, UNIQUE)
+   - `test_type` (VARCHAR)
+
+2. `hospitalGroup` - Stores pricing categories/groups
+   - `hospGroupId` (PK, INT)
+   - `hospGroupName` (VARCHAR, UNIQUE)
+
+3. `lab_test_cost_by_hosp_group` - Junction table for prices
+   - `testCostByHospGId` (PK, INT)
+   - `labTestId` (FK → labTests)
+   - `hospGroupId` (FK → hospitalGroup)
+   - `cost` (DECIMAL)
+   - UNIQUE constraint on (labTestId, hospGroupId)
+
+## 🚀 Installation
+
+1. Clone this repository:
+```bash
+git clone <your-repo-url>
+cd lab-price-manager
